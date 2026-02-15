@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Wedding Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth;}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#0f0c29;
+    color:white;
+    overflow-x:hidden;
+}
+
+.hero{
+    height:100vh;
+    background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.8)),
+    url('https://images.unsplash.com/photo-1522673607200-164d1b6ce486') center/cover no-repeat;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+h1{
+    font-family:'Cinzel',serif;
+    font-size:4rem;
+    color:#d4af37;
+    letter-spacing:3px;
+}
+
+.names{
+    font-size:3rem;
+    margin:20px 0;
+    color:#fff;
+}
+
+.date{
+    font-size:1.3rem;
+    margin-bottom:20px;
+}
+
+.countdown{
+    font-size:1.5rem;
+    color:#d4af37;
+    margin-bottom:20px;
+}
+
+.btn{
+    padding:12px 30px;
+    border:2px solid #d4af37;
+    color:#d4af37;
+    text-decoration:none;
+    border-radius:30px;
+    transition:0.4s;
+}
+
+.btn:hover{
+    background:#d4af37;
+    color:black;
+}
+
+section{
+    padding:80px 20px;
+    text-align:center;
+}
+
+.section-dark{
+    background:#1c1a3a;
+}
+
+iframe{
+    width:90%;
+    height:300px;
+    border-radius:15px;
+}
+
+footer{
+    background:#000;
+    padding:20px;
+}
+
+/* Floating petals */
+.petal{
+    position:fixed;
+    top:-50px;
+    font-size:20px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+    }
+}
+
+@media(max-width:768px){
+    h1{font-size:2.5rem;}
+    .names{font-size:2rem;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+    <h1>Wedding Invitation</h1>
+    <div class="names">ANANDARAJALU R  ♥ ABINAYA R </div>
+    <div class="date">Febuary 20, 2026 | 6:00 AM</div>
+    <div id="countdown" class="countdown"></div>
+    <a href="#venue" class="btn">Explore Details</a>
+</div>
+
+<section class="section-dark" id="reception">
+    <h1>Reception ✨</h1>
+    <p>February 19, 2026 | 6:00 PM</p>
+    <p>Vasan Mahal, Musiri, Trichy</p>
+    <br>
+    <a href="https://www.google.com/maps?q=Vasan+Mahal,+Musiri,+Trichy" 
+       target="_blank" 
+       class="btn">
+       View Location
+    </a>
+</section>
+
+<section class="section-dark">
+    <h1>Our Big Day</h1>
+    <p>With the blessings of our parents, we invite you to celebrate this beautiful union.</p>
+</section>
+
+<section id="venue">
+    <h1>Venue 📍</h1>
+    <p>Vasan Mahal, Musiri, Trichy</p>
+    <iframe 
+        src="https://www.google.com/maps?q=Vasan+Mahal,+Musiri,+Trichy&output=embed"
+        width="100%" 
+        height="300" 
+        style="border:0;"
+        loading="lazy"
+        allowfullscreen>
+    </iframe>
+
+</section>
+
+<section class="section-dark">
+    <h1>RSVP</h1>
+    <p>Kindly grace the occasion with your presence.</p>
+</section>
+
+<footer>
+    Made with Love ♥ See You There
+</footer>
+
+<audio autoplay loop>
+    <source src="your-wedding-song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Countdown
+var weddingDate = new Date("February 20, 2026 06:00:00").getTime();
+var x = setInterval(function(){
+    var now = new Date().getTime();
+    var distance = weddingDate - now;
+
+    var days = Math.floor(distance/(1000*60*60*24));
+    var hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+    var minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+
+    document.getElementById("countdown").innerHTML =
+    days+" Days "+hours+" Hours "+minutes+" Minutes";
+
+    if(distance<0){
+        clearInterval(x);
+        document.getElementById("countdown").innerHTML="The Celebration Begins 🎉";
+    }
+},1000);
+
+// Floating petals
+function createPetal(){
+    const petal=document.createElement("div");
+    petal.classList.add("petal");
+    petal.innerHTML="🌸";
+    petal.style.left=Math.random()*100+"vw";
+    petal.style.animationDuration=(3+Math.random()*5)+"s";
+    document.body.appendChild(petal);
+
+    setTimeout(()=>{petal.remove();},8000);
+}
+setInterval(createPetal,300);
+</script>
+
+</body>
+</html>
